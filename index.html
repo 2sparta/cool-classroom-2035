@@ -56,8 +56,8 @@ backPanel(32,115,461,2.8,'#78958A');box(29,0,48,469,12,5,'#F6E7C6','#C6B699','#B
 // Chalkboard, chalk ledge and classroom doodle.
 sidePanel(43,55,164,92,'#D4B78B',lineC,1.2,6);sidePanel(47,59,156,84,'#305E55','none',1,6.5);
 for(let i=0;i<3;i++)axis(7,65+i*8,117-i*9,0,50-i*9,0,'#A9C3A8',1.25);
-cord([[7,150,80],[7,174,108],[7,187,80],[7,150,80]],'#A6C5AC',1.3);axis(7,160,90,0,16,0,'#B6D4B9',1);
-box(4,43,53,8,164,3,'#DFC7A0','#BDA37E','#C3AA87',lineC,.55);
+cord([[7,150,80],[7,174,108],[7,187,80],[7,150,80]],'#A6C5AC',1.3);
+box(4,43,53,8,164,3,'#DFC7A0','#BDA37E','#C3AA87',lineC,.55);box(9,96,56,5,12,3,'#6E8378','#57695F','#5E7168',lineC,.5);box(9,126,56,3,8,2,'#F4F1E3','#D6D3C0','#DEDBc9',lineC,.35);box(9,142,56,3,6,2,'#EFD9B7','#CBAD84','#D4B992',lineC,.35);
 // In-room wall sensor and little digital display.
 sidePanel(219,101,24,29,'#F8F7EA',lineC,1.6,6);let at=P(7,231,116);el(at[0],at[1],3.9,4.7,'#73A99C');sidePanel(248,76,59,36,'#223E44','#8A9D90',1.8,6);
 let pScreen=P(7,274,97);
@@ -70,12 +70,13 @@ cord([[-6,43,177],[532,43,177]],'#678E89',4.5);
 box(46,5,0,109,29,31,'#EAD9B7','#D1BE96','#C3AC86',lineC,.9);
 for(let j=0;j<3;j++)box(50+j*34,33,3,30,2,25,'#D5C9A8','#E7DBB9','#AA9D80',edges,.5);
 function table(x,y,w,d,h=37){for(let A of [5,w-7])for(let B of [5,d-6])box(x+A,y+B,0,3.5,3.5,h,'#8C9E94','#667B72','#526D66');box(x,y,h,w,d,4.6,'#E9CB98','#C7A77A','#B39670',lineC,1)}
-function chair(x,y,col='#6B9291'){for(let a of [2,19])for(let b of [2,20])axis(x+a,y+b,1,0,0,20,'#5F716B',1.5);box(x,y,20,23,22,3,col,'#6B837D','#60766E',lineC,.7);box(x,y+20,22,23,3,16,col,'#718E87','#5A756F',lineC,.7)}
+function chairSeat(x,y,col='#6B9291'){for(let a of [2,19])for(let b of [2,20])axis(x+a,y+b,1,0,0,20,'#5F716B',1.5);box(x,y,20,23,22,3,col,'#6B837D','#60766E',lineC,.7)}
+function chairBack(x,y,col='#6B9291'){box(x,y+21,22,21,3,8,col,'#718E87','#5A756F',lineC,.7)}
 function notebook(x,y,z,col){box(x,y,z,14,11,.9,col,'#B1ADA1','#9A9F92','#899A90',.45);axis(x+3,y+1,z+1,0,8,0,'#CFD5C4',.7)}
-function student(x,y,shirt,hair,skin,shift=0){const old=layer;let g=S('g',{class:'student'},layer);layer=g;let [px,py]=P(x,y,23);path('M'+(px-5)+','+(py-1)+' l-1,7 9,3 2,-9 Z','#506573','#485C65',.8);path('M'+(px-7)+','+py+' q-2,-10 2,-15 q3,-3 8,-1 q5,3 6,14 q-8,4 -16,2Z',shirt,'#4B6868',.8);el(px+1,py-20,5.9,7.1,skin,'#645B4E',.55);path('M'+(px-5)+','+(py-19)+' q-2,-11 7,-9 q7,1 5,10 l-3,-4 q-5,2 -9,3Z',hair);path('M'+(px-2)+','+(py-9)+' q-3,6 -9,5 l-3,-2', 'none',skin,2.6);layer=old}
+function student(x,y,shirt,hair,skin,shift=0){const old=layer;let g=S('g',{class:'student'},layer);layer=g;let [px,py]=P(x,y,23);path('M'+(px-5)+','+(py-1)+' l-1,7 9,3 2,-9 Z','#506573','#485C65',.8);path('M'+(px-7)+','+py+' q-2,-10 2,-15 q3,-3 8,-1 q5,3 6,14 q-8,4 -16,2Z',shirt,'#4B6868',.8);el(px+1,py-20,5.9,7.1,skin,'#645B4E',.55);path('M'+(px-5)+','+(py-19)+' q-2,-11 7,-9 q7,1 5,10 l-3,-4 q-5,2 -9,3Z',hair);path('M'+(px-2)+','+(py-9)+' q-3,6 -9,5 l-3,-2', 'none',skin,2.6);path('M'+(px+4)+','+(py-9)+' q2,5 7,5','none',skin,2.4);layer=old}
 table(16,71,93,40);notebook(57,79,42,'#87ACA8');
 let furn=[];for(let r=0;r<3;r++)for(let q=0;q<2;q++){let x=165+q*150,y=51+r*91;furn.push({x,y})}
-for(const {x,y} of furn.sort((a,b)=>(a.x*.316+a.y*.393)-(b.x*.316+b.y*.393))){chair(x+43,y+39);table(x,y,91,39);notebook(x+14,y+9,42,['#679799','#E2BD65','#8AA9A3'][Math.round(y/90)%3]);notebook(x+58,y+13,42,'#FCF8DD');student(x+54,y+48,['#C89A44','#6A8BA3','#B87658'][Math.round(y/90)%3],x>200?'#554735':'#665345',x>200?'#EAC69E':'#C79C7F')}
+for(const {x,y} of furn.sort((a,b)=>(a.x*.316+a.y*.393)-(b.x*.316+b.y*.393))){ellipseOnFloor(x+47,y+53,0.7,50,34,'rgba(60,80,60,0.10)');chairSeat(x+43,y+39);table(x,y,91,39);notebook(x+14,y+9,42,['#679799','#E2BD65','#8AA9A3'][Math.round(y/90)%3]);notebook(x+58,y+13,42,'#FCF8DD');student(x+54,y+48,['#C89A44','#6A8BA3','#B87658'][Math.round(y/90)%3],x>200?'#554735':'#665345',x>200?'#EAC69E':'#C79C7F');chairBack(x+43,y+39)}
 // Terrace, shade and raised planter.
 function ellipseOnFloor(x,y,z,rx,ry,fill){poly(Array.from({length:40},(_,i)=>P(x+rx*Math.cos(i*Math.PI/20),y+ry*Math.sin(i*Math.PI/20),z)),fill)}
 ellipseOnFloor(610,235,2,58,48,'#C3CFB6');ellipseOnFloor(603,189,2,65,54,'#BFCCB3');
